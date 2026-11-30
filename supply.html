@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home</title>
+    <title>Supply Repository</title>
     <link rel="stylesheet" href="style.css">
 
 </head>
@@ -43,12 +43,109 @@
 <a href="login.html" class="btn-nav">Login</a>
       <!-- type must be "module": https://www.w3schools.com/js/js_modules.asp#:~:text=JavaScript%20modules%20allow%20you%20to,in%20the%20tag.-->  
    
+    <div id="findSupplies">
+        <h4>Find Supplies</h4>
+        <button type="button" class="collapsible">Items Under the Television</button>
+        <div class="content">
+            <ul>
+                <li><p>Alligator clips</p></li>
+                <li><p>Arduinos</p></li>
+                <li><p>Basic components</p></li>
+                <li><p>Batteries</p></li>
+                <li><p>Battery packs</p></li>
+                <li><p>Bread boards</p></li>
+                <li><p>Calipers</p></li>
+                <li><p>Computer mice</p></li>
+                <li><p>Distance, motion, and sound sensors</p></li>
+                <li><p>F-F wires</p></li>
+                <li><p>Glasses</p></li>
+                <li><p>Gloves</p></li>
+                <li><p>Gyroscopes</p></li>
+                <li><p>Joysticks</p></li>
+                <li><p>Latex gloves</p></li>
+                <li><p>LED displays</p></li>
+                <li><p>LED strips</p></li>
+                <li><p>LEDs</p></li>
+                <li><p>M-F cords</p></li>
+                <li><p>M-M wires</p></li>
+                <li><p>Measuring tapes</p></li>
+                <li><p>Motors</p></li>
+                <li><p>Motors and wheels</p></li>
+                <li><p>Motor drivers</p></li>
+                <li><p>Multimeters</p></li>
+                <li><p>Number pads</p></li>
+                <li><p>Power cords</p></li>
+                <li><p>Power cords</p></li>
+                <li><p>Remote controls</p></li>
+                <li><p>Resistors</p></li>
+                <li><p>RFID</p></li>
+                <li><p>Rotary encoders</p></li>
+                <li><p>Rulers</p></li>
+                <li><p>Solderable bread boards</p></li>
+                <li><p>Solderable wire</p></li>
+                <li><p>Servo motors</p></li>
+                <li><p>Sewable electronics</p></li>
+                <li><p>Sticky circuits</p></li>
+                <li><p>USB cords</p></li>
+                <li><p>Water and temperature sensors</p></li>
+                <li><p>Wire strippers</p></li>
+            </ul>
+        </div>
+        <button type="button" class="collapsible">Items Under the Windows</button>
+        <div class="content">
+            <ul>
+                <li><p>Acrylic paint</p></li>
+                <li><p>Bedazzling stuff</p></li>
+                <li><p>Bolts</p></li>
+                <li><p>Brushes</p></li>
+                <li><p>Button maker + buttons</p></li>
+                <li><p>Cardstock</p></li>
+                <li><p>Clips</p></li>
+                <li><p>Cut out tools</p></li>
+                <li><p>Dowels</p></li>
+                <li><p>Duct tape</p></li>
+                <li><p>Geometric instruments</p></li>
+                <li><p>Glue gun</p></li>
+                <li><p>Glue sticks</p></li>
+                <li><p>Glue sticks</p></li>
+                <li><p>Graph paper</p></li>
+                <li><p>Hinges</p></li>
+                <li><p>Jewelry wire</p></li>
+                <li><p>Magnets</p></li>
+                <li><p>Markers</p></li>
+                <li><p>Masking tape</p></li>
+                <li><p>Nuts</p></li>
+                <li><p>Packing tape</p></li>
+                <li><p>Paint</p></li>
+                <li><p>Palettes</p></li>
+                <li><p>Pens</p></li>
+                <li><p>Pencil</p></li>
+                <li><p>Popsicle sticks</p></li>
+                <li><p>Printer paper</p></li>
+                <li><p>Rubber bands</p></li>
+                <li><p>Scissors</p></li>
+                <li><p>Scotch tape</p></li>
+                <li><p>Scrap paper</p></li>
+                <li><p>Screws</p></li>
+                <li><p>Sharpies</p></li>
+                <li><p>Spacers</p></li>
+                <li><p>Sticky notes</p></li>
+                <li><p>Super glue</p></li>
+                <li><p>Twisty ties</p></li>
+                <li><p>Washable school glue</p></li>
+                <li><p>Wheels</p></li>
+                <li><p>Wood glue</p></li>
+                <li><p>Wood stain</p></li>
+            </ul>
+        </div>
+    </div>
+
     <div id="supplyRequest">
-        <h4>request supplies</h4>
-        <input type="text" placeholder="item name" id="name"><br><br>
-        <input type="text" placeholder="reason for needing this item" id="justification"><br><br>
-        <input type="text" placeholder="quantity" id="quantity"><br><br>
-        <button onclick="addItem()">request</button>
+        <h4>Request Supplies</h4>
+        <input type="text" placeholder="Item Name" id="name"><br><br>
+        <input type="text" placeholder="Quantity" id="quantity"><br><br>
+        <input type="text" placeholder="Why do you need this?" id="justification"><br><br>
+        <button onclick="addItem()">Request</button>
     </div>
     </center>
 </body>
