@@ -26,8 +26,9 @@
 
     <script type="module" src="supply.js"></script>
 <script type="module">
-  import {addItem} from './supply.js';
+  import {addItem, showSupplies} from './supply.js';
   window.addItem = addItem
+  window.showSupplies = showSupplies
 </script>
 
 
@@ -45,28 +46,28 @@
    
     <h4>Find Supplies</h4>
 
-    <div id="par1">
+    <div id="par1" onclick="showSupplies('1')">
         <button type="button" class="collapsible">Items Under the Television</button>
         <div class="content">
             <p id="1"></p>
         </div>
     </div>
 
-    <div id="par2">
+    <div id="par2" onclick="showSupplies('2')">
         <button type="button" class="collapsible">Items Under the Windows</button>
         <div class="content">
             <p id="2"></p>
         </div>
     </div>
 
-    <div id="par3">
+    <div id="par3" onclick="showSupplies('3')">
         <button type="button" class="collapsible">Items in the Laser Cutting Room</button>
         <div class="content">
             <p id="3"></p>
         </div>
     </div>
 
-    <div id="par4">
+    <div id="par4" onclick="showSupplies('4')">
         <button type="button" class="collapsible">Items by the 3D Printers</button>
         <div class="content">
             <p id="4"></p>
@@ -77,7 +78,7 @@
         <h4>Request Supplies</h4>
         <input type="text" placeholder="Item Name" id="name"><br><br>
         <input type="text" placeholder="Quantity" id="quantity"><br><br>
-   `    <select id="dropdown">
+   `    <select id="location">
                 <option value="" disabled selected hidden>Where do you need this?</option>
                 <option value="1">Under the Television</option>
                 <option value="2">Under the Windows</option>

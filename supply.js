@@ -60,16 +60,33 @@ for (i = 0; i < coll.length; i++) {
 
 export const showSupplies = async function(location){
   console.log(localStorage.getItem('name'))
-  
- const itemsToDo = document.getElementById("output");
- itemsToDo.innerHTML = "";
+  var itemsToDo;
+  if(location == "4"){
+    itemsToDo = document.getElementById("4");
+    itemsToDo.innerHTML = "";
+  }
+  else if(location == "3"){
+    itemsToDo = document.getElementById("3");
+    itemsToDo.innerHTML = "";
+  }
+  else if(location == "2"){
+    itemsToDo = document.getElementById("2");
+    itemsToDo.innerHTML = "";
+  }
+  else{
+    itemsToDo = document.getElementById("1");
+    itemsToDo.innerHTML = "";
+  }
 
- const incompleteQuery = query(collection(db, "suppyList"), where("location","==",location));
+ const incompleteQuery = query(collection(db, "supplyList"), where("location","==",location));
  const incompleteSnapshot = await getDocs(incompleteQuery);
  console.warn("firebase successfully read"); 
- incompleteSnapshot.forEach((item) => {
+ console.log("hi27"+incompleteSnapshot);
 
-  const newPar0 = document.createElement("label");
+ incompleteSnapshot.forEach((item) => {
+    console.log("hi63 "+item.data().name);
+  
+    const newPar0 = document.createElement("label");
   const newPar1 = document.createElement("label");
   if(item.data().quantity != undefined){
     newPar0.innerHTML = item.data().quantity;
@@ -77,7 +94,7 @@ export const showSupplies = async function(location){
     newPar1.innerHTML = "<br><br><strong>Quantity: ";
     newPar1.htmlFor = item.id;
   }
-
+  console.log('hi329');
   const newPar2 = document.createElement("label");
   const newPar3 = document.createElement("label");
   if(item.data().location != undefined){
@@ -102,7 +119,7 @@ export const showSupplies = async function(location){
   itemsToDo.appendChild(newPar2);
   itemsToDo.appendChild(newPar1);
   itemsToDo.appendChild(newPar0);
-  
+  console.log("HI45");
   itemsToDo.appendChild(document.createElement("hr"));itemsToDo.appendChild(document.createElement("br"));
   if(location == "4"){
     document.getElementById("4").value = itemsToDo;
@@ -116,7 +133,7 @@ export const showSupplies = async function(location){
   else{
     document.getElementById("1").value = itemsToDo;
   }
-
+  console.log("hi"+itemsToDo);
 }
 );
 };
