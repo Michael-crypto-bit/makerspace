@@ -21,7 +21,7 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
-export const addItem = async function(){
+export const addItem = async function(){ //adds a new supply item (later request) to the supplyList container on firebase
   const location = document.getElementById("location").value;
   const name = document.getElementById("name").value;
   const justification = document.getElementById("justification").value;
@@ -58,7 +58,7 @@ for (i = 0; i < coll.length; i++) {
   });
 }
 
-export const showSupplies = async function(location){
+export const showSupplies = async function(location){ //displays supplies in each dropdown on supply.html
   console.log(localStorage.getItem('name'))
   var itemsToDo;
   if(location == "4"){
@@ -81,19 +81,8 @@ export const showSupplies = async function(location){
  const incompleteQuery = query(collection(db, "supplyList"), where("location","==",location));
  const incompleteSnapshot = await getDocs(incompleteQuery);
  console.warn("firebase successfully read"); 
- console.log("hi27"+incompleteSnapshot);
 
  incompleteSnapshot.forEach((item) => {
-    console.log("hi63 "+item.data().name);
-  
-    const newPar0 = document.createElement("label");
-  const newPar1 = document.createElement("label");
-  if(item.data().quantity != undefined){
-    newPar0.innerHTML = item.data().quantity;
-    newPar0.htmlFor = item.id;
-    newPar1.innerHTML = "<br><br><strong>Quantity: ";
-    newPar1.htmlFor = item.id;
-  }
   
   const newPar4 = document.createElement("label");
   const newPar5 = document.createElement("label");
@@ -106,9 +95,7 @@ export const showSupplies = async function(location){
 
   itemsToDo.appendChild(newPar5);
   itemsToDo.appendChild(newPar4);
-  itemsToDo.appendChild(newPar1);
-  itemsToDo.appendChild(newPar0);
-  console.log("HI45");
+  
   itemsToDo.appendChild(document.createElement("hr"));itemsToDo.appendChild(document.createElement("br"));
   if(location == "4"){
     document.getElementById("4").value = itemsToDo;
@@ -122,7 +109,6 @@ export const showSupplies = async function(location){
   else{
     document.getElementById("1").value = itemsToDo;
   }
-  console.log("hi"+itemsToDo);
 }
 );
 };
