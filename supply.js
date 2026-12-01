@@ -94,15 +94,6 @@ export const showSupplies = async function(location){
     newPar1.innerHTML = "<br><br><strong>Quantity: ";
     newPar1.htmlFor = item.id;
   }
-  console.log('hi329');
-  const newPar2 = document.createElement("label");
-  const newPar3 = document.createElement("label");
-  if(item.data().location != undefined){
-    newPar2.innerHTML = item.data().location;
-    newPar2.htmlFor = item.id;
-    newPar3.innerHTML = "<br><br><strong>location: ";
-    newPar3.htmlFor = item.id;
-  }
   
   const newPar4 = document.createElement("label");
   const newPar5 = document.createElement("label");
@@ -115,8 +106,6 @@ export const showSupplies = async function(location){
 
   itemsToDo.appendChild(newPar5);
   itemsToDo.appendChild(newPar4);
-  itemsToDo.appendChild(newPar3);
-  itemsToDo.appendChild(newPar2);
   itemsToDo.appendChild(newPar1);
   itemsToDo.appendChild(newPar0);
   console.log("HI45");
