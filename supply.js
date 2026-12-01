@@ -22,6 +22,7 @@ const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
 export const addItem = async function(){
+  const location = document.getElementById("location").value;
   const name = document.getElementById("name").value;
   const justification = document.getElementById("justification").value;
   const quantity = document.getElementById("quantity").value;
@@ -30,6 +31,7 @@ export const addItem = async function(){
     name: name,
     justification: justification,
     quantity: quantity,
+    location: location,
   });
   console.log("document written with ID: ",docRef.id);
   const updateTimestamp = await updateDoc(docRef, {
@@ -55,3 +57,66 @@ for (i = 0; i < coll.length; i++) {
     }
   });
 }
+
+export const showSupplies = async function(location){
+  console.log(localStorage.getItem('name'))
+  
+ const itemsToDo = document.getElementById("output");
+ itemsToDo.innerHTML = "";
+
+ const incompleteQuery = query(collection(db, "suppyList"), where("location","==",location));
+ const incompleteSnapshot = await getDocs(incompleteQuery);
+ console.warn("firebase successfully read"); 
+ incompleteSnapshot.forEach((item) => {
+
+  const newPar0 = document.createElement("label");
+  const newPar1 = document.createElement("label");
+  if(item.data().quantity != undefined){
+    newPar0.innerHTML = item.data().quantity;
+    newPar0.htmlFor = item.id;
+    newPar1.innerHTML = "<br><br><strong>Quantity: ";
+    newPar1.htmlFor = item.id;
+  }
+
+  const newPar2 = document.createElement("label");
+  const newPar3 = document.createElement("label");
+  if(item.data().location != undefined){
+    newPar2.innerHTML = item.data().location;
+    newPar2.htmlFor = item.id;
+    newPar3.innerHTML = "<br><br><strong>location: ";
+    newPar3.htmlFor = item.id;
+  }
+  
+  const newPar4 = document.createElement("label");
+  const newPar5 = document.createElement("label");
+  if(item.data().name != undefined){
+    newPar4.innerHTML = item.data().name;
+    newPar4.htmlFor = item.id;
+    newPar5.innerHTML = "<br><br><strong>Item: ";
+    newPar5.htmlFor = item.id;
+  }
+
+  itemsToDo.appendChild(newPar5);
+  itemsToDo.appendChild(newPar4);
+  itemsToDo.appendChild(newPar3);
+  itemsToDo.appendChild(newPar2);
+  itemsToDo.appendChild(newPar1);
+  itemsToDo.appendChild(newPar0);
+  
+  itemsToDo.appendChild(document.createElement("hr"));itemsToDo.appendChild(document.createElement("br"));
+  if(location == "4"){
+    document.getElementById("4").value = itemsToDo;
+  }
+  else if(location == "3"){
+    document.getElementById("3").value = itemsToDo;
+  }
+  else if(location == "2"){
+    document.getElementById("2").value = itemsToDo;
+  }
+  else{
+    document.getElementById("1").value = itemsToDo;
+  }
+
+}
+);
+};
