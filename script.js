@@ -1,9 +1,7 @@
 
-window.onload = function() {
-
+window.onload = function() { // checks if user is admin when loading the admin page, otherwise kicks them to login
   console.log("hi27");
   if (window.location.href.includes("adminLogin.html")) {
-    // console.log("jfnbjke"+localStorage.getItem('admin'));
     if(localStorage.getItem('admin')!="true"){
       window.location.href = "login.html";
     }
