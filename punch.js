@@ -1,6 +1,4 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-app.js";
-// TODO: import libraries for Cloud Firestore Database
-// https://firebase.google.com/docs/firestore
 import { arrayRemove, serverTimestamp, deleteDoc, where, query, getFirestore, collection, addDoc, getDocs, doc, updateDoc } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -20,7 +18,9 @@ const incompleteQuery = query(collection(db, "punch-in"));
  const incompleteSnapshot = await getDocs(incompleteQuery);
  console.warn("firebase punchlist successfully read"); 
 
-export async function punch(){
+ //above is Firebase initialization for below functions
+
+export async function punch(){ //punch in and out system, adding the time punched in to overall service hours on home.html
     var status = document.getElementById("status").innerText;
     if(status == "not punched in"){
         document.getElementById("status").innerText = "punched in";
@@ -39,7 +39,7 @@ export async function punch(){
     
 }
 
- async function punch2(name){
+ async function punch2(name){ //helper function for punch, writes time objects to firebase every time punching in or out
     console.log("hi28");
   const docRef = await addDoc(collection(db, "punch-in"), {
     user: name,
@@ -49,7 +49,8 @@ export async function punch(){
     timestamp: serverTimestamp()
     
 });};
-  export async function hours(uid){
+
+  export async function hours(uid){//takes the collection of firebase time objects created by punch2 and parses the overall service hours spent, counts in seconds, and then goes to minutes, and finally hours
   const incompleteQuery = query(collection(db, "punch-in"));
  const incompleteSnapshot = await getDocs(incompleteQuery);
     console.log("hi60");
@@ -63,7 +64,7 @@ export async function punch(){
     console.log(items);
     items.sort((a, b) => a.toMillis() - b.toMillis());
     console.log("2: "+items);
-    for(var i=0;i<items.length;i+=2){
+    for(var i=0;i<items.length;i+=2){//as there is a start timestamp and end timestamp the below for statement orders them by date, and then finds the difference between every other
       console.log(i+": "+Math.round(items[i+1]-items[i]));
       console.log(!Number.isNaN(Math.round((items[i+1]-items[i]))));
       if(!Number.isNaN(Math.round((items[i+1]-items[i])))){
