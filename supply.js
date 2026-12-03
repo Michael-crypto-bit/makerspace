@@ -42,6 +42,7 @@ export const addItem = async function(){ //adds a new supply item (later request
 var coll = document.getElementsByClassName("collapsible"); //collapsible list framework for the supply list on supply.html page
 var i;
 
+//defines the size of the supply list based on firebase
 for (i = 0; i < coll.length; i++) {
   coll[i].addEventListener("click", function() {
     this.classList.toggle("active");

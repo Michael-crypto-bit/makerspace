@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="style.css">
 
 </head>
-
+<!-- importing functions from the below script file -->
 <script type="module">
     import {addItem, showItems, logout} from './firebase.js';
     window.addItem = addItem
@@ -15,7 +15,9 @@
     window.logout = logout;
     showItems()
   </script>
+<!-- Linking the HTML page to our script files -->
 <script type="module" src="script.js"></script>
+  <!-- This is the styling for the buttons we use to navigate from page to page. they will be removed later, but we need them for testing -->
 <style>
         .btn-nav {
             display: inline-block;
@@ -31,6 +33,7 @@
             background-color: #0056b3;
         }
 </style>
+<!-- Displays the user in the top right corner of the screen -->
 <body><center>
     <h1 class="loggedStatus">
     <img src="usericon3.webp" style="box-shadow: none;" width="50%">
@@ -38,12 +41,12 @@
 </h1>
 <center><header>Admin Dashboard</header></center>
 
-
+<!-- a button that clears the local storage, effectively logging out a user, then directing them back to the login page -->
 <button onclick="logout()">Logout</button>
 <a href="home.html" class="btn-nav">View Student Screen</a>
 
 
-
+<!-- a dropdown menu that allows the admin to classify which general category the potential task will fall under -->
 <div id="taskSection">
     <h3>Add Task:</h3>
     <select id="dropdown">
@@ -56,9 +59,11 @@
         <option value="Quinn">Quinn</option>
         <!-- <option value="localStorage.getItem('name')">'localStorage.getItem('name')'</option> -->
     </select>
+    <!-- a box for the admin to specify the task -->
     <input type="text" id="input" placeholder="Enter the Task"><button onclick="addItem(document.getElementById('input').value)">Add Task</button>
 </div>
 
+<!-- a section that displays the tasks which have been added to the student dashboard from any admins -->
 <div id="activeTasks">
     <h3>Currently Active Tasks:</h3>
     <hr>

@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="style.css">
 
 </head>
+<!-- This is the styling for the buttons we use to navigate from page to page. they will be removed later, but we need them for testing -->
 <style>
         .btn-nav {
             display: inline-block;
@@ -24,6 +25,7 @@
 </style>
 <body><center>
 
+        <!-- Linking the HTML page to our script files and importing necessary functions -->
     <script type="module" src="supply.js"></script>
 <script type="module">
   import {addItem, showSupplies} from './supply.js';
@@ -31,21 +33,25 @@
   window.showSupplies = showSupplies
 </script>
 
-
+<!-- Displays the user in the top right corner of the screen -->
 <h1 class="loggedStatus">
     <img src="usericon3.webp" style="box-shadow: none;" width="50%">
     <p id="loggedin"></p>
 </h1>
 
+<!-- Page header -->
 <center><header>Makerspace Supply Repository</header></center>
 
+<!-- the actual linking between HTML pages for the testing buttons -->
 <a href="check.html" class="btn-nav">Admin Login</a>
       <!-- type must be "module": https://www.w3schools.com/js/js_modules.asp#:~:text=JavaScript%20modules%20allow%20you%20to,in%20the%20tag.-->  
 <a href="login.html" class="btn-nav">Login</a>
       <!-- type must be "module": https://www.w3schools.com/js/js_modules.asp#:~:text=JavaScript%20modules%20allow%20you%20to,in%20the%20tag.-->  
    
+    <!-- page sub-header -->
     <h4>Find Supplies</h4>
 
+    <!-- (same for all of the below functions) displays the contents of each list when the button for that section is clicked. Additionally hides them when the button is clicked again -->
     <div id="par1" onclick="showSupplies('1')">
         <button type="button" class="collapsible">Items Under the Television</button>
         <div class="content">
@@ -74,11 +80,13 @@
         </div>
     </div>
 
+    <!-- allows a supply to be added to the locations above when it is replenished (we havent yet put this on Ms. McAvoy's page yet or renamed it but that is what it does) -->
     <div id="supplyRequest">
         <h4>Request Supplies</h4>
+        <!-- more information that displays with the addition of an item -->
         <input type="text" placeholder="Item Name" id="name"><br><br>
         <input type="text" placeholder="Quantity" id="quantity"><br><br>
-        <select id="location">
+       <select id="location">
                 <option value="" disabled selected hidden>Where do you need this?</option>
                 <option value="1">Under the Television</option>
                 <option value="2">Under the Windows</option>

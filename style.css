@@ -1,3 +1,4 @@
+/* styling for the header of each main HTML page */
 header{
     background-color: maroon;
     color: white;
@@ -8,11 +9,13 @@ header{
     font-size: clamp(1.5rem, 4vw + 1rem, 3rem);
 }
 
+/* general styling for each page with a white background and black text */
 body{
     background-color: white;
     color: black;
 }
 
+/* styling for the images and thier shadows for the login page */
 img {
   width: 300px;
   height: 300px;
@@ -20,10 +23,12 @@ img {
   box-shadow: 0 8px 16px 0 rgba(0,0,0,0.2);
 }
 
+/* container padding for the login page */
 .container {
   padding: 2px 16px;
 } 
 
+/* styling for the login page */
 #showLoginForm {
     background: none;
     padding: 0;
@@ -32,6 +37,7 @@ img {
     outline: none; 
 }
 
+/* shadow on hover styling for the icons on the login page */
 #showLoginForm:hover {
     filter: drop-shadow(4px 4px 8px #800000);    
     opacity: 0.9;
@@ -39,6 +45,7 @@ img {
     transition: all 0.2s ease;
 }
 
+/* styling for the actual login form for students */
 #studentLoginForm {
     border: 1px solid #5E5E5E; 
     color: white;
@@ -50,12 +57,15 @@ img {
     background-color: #800000;
     box-shadow: 0 8px 16px 0 rgba(0,0,0,0.2);
 }
+
+/* styling for the text in the textboxes in the login forms */
 input {
   background-color: white; 
   border: 1px solid gray; 
   border-radius: 4px; 
 }
 
+/* styling for the admin login section */
 #showAdminLoginForm {
     background: none;
     border: none;
@@ -65,6 +75,7 @@ input {
     outline: none; 
 }
 
+/* styling for shadow on hover for the admin icon */
 #showAdminLoginForm:hover {
     filter: drop-shadow(4px 4px 8px #800000);    
     opacity: 0.9;   
@@ -72,6 +83,7 @@ input {
     transition: all 0.2s ease;
 }
 
+/* styling for the admin login form */
 #adminLoginForm {
     border: 1px solid #5E5E5E; 
     color: white;
@@ -84,6 +96,7 @@ input {
     box-shadow: 0 8px 16px 0 rgba(0,0,0,0.2);
 }
 
+/* styling that justifies the layout which the images follow for the login page (next to each other) */
 .form-container {
   display: flex !important;
   flex-direction: row !important; 
@@ -94,13 +107,14 @@ input {
   width: 100%;
 }
 
+/* styling that justifies the layout which the images follow for the login page (next to each other) */
 .flex-container {
   display: flex !important;
   flex-direction: column !important; 
   align-items: center;               
   width: 320px;                      
 }
-
+/* styling for the general section containing the tasks */
 #taskSection {
     border: 3px solid #5E5E5E; 
     color: black;
@@ -111,6 +125,7 @@ input {
     background-color: #878787;
 }
 
+/* styling for the active task section */
 #activeTasks {
     border: 3px solid #5E5E5E; 
     color: black;
@@ -121,6 +136,7 @@ input {
     background-color: #878787;
 }
 
+/* styling for the sub-details for the active tasks */
 #activeTaskDetails {
     border: 3px solid #5E5E5E; 
     color: black;
@@ -131,6 +147,7 @@ input {
     background-color: #D3D3D3;
 }
 
+/* styling for the user that is currently logged in */
 .loggedStatus {
     display: flex;          
     align-items: center;    
@@ -151,12 +168,13 @@ input {
     z-index: 1000;
 }       
   
-
+/* styling for the size of the image of the user logged in */
 .loggedStatus img {
     width: 20px;            
     height: auto;
 }
 
+/* styling for the collapsable locations for supplies */
 .collapsible {
   background-color: #800000;
   color: white;
@@ -171,12 +189,12 @@ input {
   margin-bottom: 2px;
 }
 
-/* Add a background color to the button if it is clicked on (add the .active class with JS), and when you move the mouse over it (hover) */
+/* styling for the change of color on hover for the supply locations */
 .active, .collapsible:hover {
   background-color: #ccc;
 }
 
-/* Style the collapsible content. Note: hidden by default */
+/* styling for the content within each of the collapsable menus */
 .content {
   padding: 0 18px;
   display: none;

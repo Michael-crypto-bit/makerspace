@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="style.css">
 
 </head>
+<!-- This is the styling for the buttons we use to navigate from page to page. they will be removed later, but we need them for testing -->
 <style>
         .btn-nav {
             display: inline-block;
@@ -24,6 +25,7 @@
 </style>
 <body><center>
 
+    <!-- Linking the HTML page to our script files -->
     <script type="module" src="script.js"></script>
     <script type="module" src="firebase.js"></script>
     <script type="module" src="punch.js"></script>
@@ -39,14 +41,15 @@
     hours(localStorage.getItem('name'));
   </script>
 
-
+<!-- Displays the user in the top right corner of the screen -->
 <h1 class="loggedStatus">
     <img src="usericon3.webp" style="box-shadow: none;" width="50%">
     <p id="loggedin"></p>
 </h1>
-
+<!-- header -->
 <center><header>Makerspace Directory</header></center>
 
+<!-- the actual linking between HTML pages for the testing buttons -->
 <a href="check.html" class="btn-nav">Admin Login</a>
       <!-- type must be "module": https://www.w3schools.com/js/js_modules.asp#:~:text=JavaScript%20modules%20allow%20you%20to,in%20the%20tag.-->  
 <a href="login.html" class="btn-nav">Login</a>
@@ -54,25 +57,29 @@
 <a href="supply.html" class="btn-nav">Supplies</a>
       <!-- type must be "module": https://www.w3schools.com/js/js_modules.asp#:~:text=JavaScript%20modules%20allow%20you%20to,in%20the%20tag.-->  
    
-   
+    <!-- displays the number of seconds that the current user has in the makerspace -->
     <br>
     <h2 id="hoursHeader">number of SECONDS</h2>
     <p id="hours"></p>
     <br>
     
+    <!-- displays a check box that allows the user to "punch in" to start the counter for service time -->
     <h2>punch in system</h2>
     <input id="punchIn" type="checkbox" onclick="punch()">
     <label for="punchIn" id="status" onclick="punch()">not punched in</label>
     <br>
     
+    <!-- header for tasks section -->
     <h2>pending tasks / sign up</h2>
     <p id="output"></p>
     <br>
     
+    <!-- unimplemented calendar feature -->
     <h3>calendar</h3>
     <input type = "date">
     <br>
     
+    <!-- unimplemented complete task log -->
     <h3>log tasks done</h3>
     </center>
 </body>

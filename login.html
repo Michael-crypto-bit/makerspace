@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>User Login</title>
   <link rel="stylesheet" href="style.css">
+  <!-- This is the styling for the buttons we use to navigate from page to page. they will be removed later, but we need them for testing -->
   <style>
     .btn-nav {
         display: inline-block;
@@ -27,15 +28,15 @@
 
 <body><center>
 
+  <!-- the actual linking between HTML pages for the testing buttons -->
   <a href="adminLogin.html" class="btn-nav">Admin Login</a>
   <!-- type must be "module": https://www.w3schools.com/js/js_modules.asp#:~:text=JavaScript%20modules%20allow%20you%20to,in%20the%20tag.-->  
 
   <a href="home.html" class="btn-nav">Home</a>
       <!-- type must be "module": https://www.w3schools.com/js/js_modules.asp#:~:text=JavaScript%20modules%20allow%20you%20to,in%20the%20tag.-->  
 
+    <!-- the form and flex containers that contain the icons for teacher vs student login options -->
     <div class="form-container">
-      
-      <!-- LEFT COLUMN: Student Group -->
       <div class="flex-container">
           <!-- Student Manager Login Button -->
           <button onclick="showStudentWindow()" id="showLoginForm" style="background: none; border: none; padding: 0; cursor: pointer;">
@@ -43,7 +44,7 @@
             <img src="STABStudent.jpg" alt="Show Form" width="150" height="50">
           </button>
           
-          <!-- Pop up box for student manager login -->
+          <!-- login with required password for students -->
           <div id="studentLoginForm">
               <label for="uname"><b>Student Email:</b></label>
               <input id="studentEmail" type="text" placeholder="Enter Email" required>
@@ -53,9 +54,8 @@
               <button onclick="studentSignIn()" type="submit" style="cursor: pointer;">Login</button>
               <button onclick="showStudentWindow()" type="button" class="cancelbtn">Cancel</button>
           </div>
-      </div> <!-- Cleaned Close for Student Group -->
+      </div> 
 
-      <!-- RIGHT COLUMN: Admin Group -->
       <div class="flex-container">
           <!-- Admin Login Button -->
           <button onclick="showAdminWindow()" id="showAdminLoginForm" style="background: none; border: none; padding: 0; cursor: pointer;">
@@ -63,7 +63,7 @@
             <img src="STABTeacher.jpg" alt="Show Form" width="150" height="50">
           </button>
           
-          <!-- Pop up box for admin login -->
+          <!-- login with required password for admin -->
           <div id="adminLoginForm">
               <label for="adminEmail"><b>Admin Email:</b></label>
               <input id="adminEmail" type="text" placeholder="Enter Email" required>
@@ -73,12 +73,14 @@
               <button onclick="adminSignIn()" type="submit" style="cursor: pointer;">Login</button>
               <button onclick="showAdminWindow()" type="button" class="cancelbtn">Cancel</button>
           </div>
-      </div> <!-- Cleaned Close for Admin Group -->
+      </div> 
     </div>
   </div>
 </center>
 </body>
+<!-- Linking the HTML page to our script files -->
 <script type="module" src="script2.js"></script>
+<!-- importing functions from the above script file -->
   <script type="module">
     import {showStudentWindow, showAdminWindow, studentSignIn, adminSignIn} from './script2.js';
     window.showStudentWindow = showStudentWindow;
