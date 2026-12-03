@@ -1,10 +1,7 @@
 // Import Firebase
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-app.js";
-// TODO: import libraries for Cloud Firestore Database
-// https://firebase.google.com/docs/firestore
-import { arrayRemove, serverTimestamp, deleteDoc, where, query, getFirestore, collection, addDoc, getDocs, doc, updateDoc } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-firestore.js";
 
-// Your web app's Firebase configuration
+import { arrayRemove, serverTimestamp, deleteDoc, where, query, getFirestore, collection, addDoc, getDocs, doc, updateDoc } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-firestore.js";
 
 
 const firebaseConfig = {
@@ -21,13 +18,12 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
-export const addItem = async function(){ //adds a new supply item (later request) to the supplyList container on firebase
+export const addItem = async function(){ //adds a new supply item (later request) to the supplyList container on firebase, only called from supply.html
   const location = document.getElementById("location").value;
   const name = document.getElementById("name").value;
   const justification = document.getElementById("justification").value;
   const quantity = document.getElementById("quantity").value;
   const docRef = await addDoc(collection(db, "supplyList"), {
-    // if(document.getElementById("newItem").value == ""){break: any}
     name: name,
     justification: justification,
     quantity: quantity,
@@ -38,12 +34,12 @@ export const addItem = async function(){ //adds a new supply item (later request
     timestamp: serverTimestamp()
     
 });
-document.getElementById("name").value = "";
-document.getElementById("justification").value = "";
-document.getElementById("quantity").value = "";
+  document.getElementById("name").value = "";
+  document.getElementById("justification").value = "";
+  document.getElementById("quantity").value = "";
 }
 
-var coll = document.getElementsByClassName("collapsible");
+var coll = document.getElementsByClassName("collapsible"); //collapsible list framework for the supply list on supply.html page
 var i;
 
 for (i = 0; i < coll.length; i++) {
@@ -58,8 +54,8 @@ for (i = 0; i < coll.length; i++) {
   });
 }
 
-export const showSupplies = async function(location){ //displays supplies in each dropdown on supply.html
-  console.log(localStorage.getItem('name'))
+export const showSupplies = async function(location){ //displays supplies in each respective dropdown location on supply.html
+// collapsible list are called for simplicity 1, 2, 3, or 4, as that is the value of the dropdowns on supply.html
   var itemsToDo;
   if(location == "4"){
     itemsToDo = document.getElementById("4");
@@ -96,7 +92,8 @@ export const showSupplies = async function(location){ //displays supplies in eac
   itemsToDo.appendChild(newPar5);
   itemsToDo.appendChild(newPar4);
   
-  itemsToDo.appendChild(document.createElement("hr"));itemsToDo.appendChild(document.createElement("br"));
+  itemsToDo.appendChild(document.createElement("hr"));
+  itemsToDo.appendChild(document.createElement("br"));
   if(location == "4"){
     document.getElementById("4").value = itemsToDo;
   }
