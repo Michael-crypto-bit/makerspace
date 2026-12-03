@@ -1,10 +1,8 @@
 // Import Firebase
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-app.js";
-// TODO: import libraries for Cloud Firestore Database
-// https://firebase.google.com/docs/firestore
+
 import { arrayRemove, serverTimestamp, deleteDoc, where, query, getFirestore, collection, addDoc, getDocs, doc, updateDoc } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-firestore.js";
 
-// Your web app's Firebase configuration
 
 
 const firebaseConfig = {
@@ -21,15 +19,15 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
-export const showItems = async function(){
+export const showItems = async function(){ // shows all service hour options on BOTH home and admin page, with the only difference that the home page requires you to claim before completing, where the admin page just completes
   console.log(localStorage.getItem('name'))
-  if (window.location.href.includes("home")||window.location.href.includes("admin")) {
-  document.getElementById("loggedin").innerHTML = localStorage.getItem('name');
+  if (window.location.href.includes("home")) {
+    document.getElementById("loggedin").innerHTML = localStorage.getItem('name');
   }
  const itemsToDo = document.getElementById("output");
  itemsToDo.innerHTML = "";
 
- const incompleteQuery = query(collection(db, "makerspace"), where("completed", "==", false));
+ const incompleteQuery = query(collection(db, "makerspace"), where("completed", "==", false)); //only pulls non-completed items
  const incompleteSnapshot = await getDocs(incompleteQuery);
  console.warn("firebase successfully read"); 
  incompleteSnapshot.forEach((item) => {
@@ -38,22 +36,22 @@ export const showItems = async function(){
   newPar.htmlFor = item.id;
   const newPar2 = document.createElement("label");
   if(item.data().category != undefined){
-  newPar2.innerHTML = "<h3><strong>"+item.data().category+":";
-  newPar2.htmlFor = item.id;
+    newPar2.innerHTML = "<h3><strong>"+item.data().category+":";
+    newPar2.htmlFor = item.id;
   }
 
   const newPar4 = document.createElement("label");
   const newPar5 = document.createElement("label");
   if(item.data().inProgress != undefined){
-  newPar4.innerHTML = item.data().inProgress;
-  newPar4.htmlFor = item.id;
-  newPar5.innerHTML = "<br><br><strong>in progress: ";
-  newPar5.htmlFor = item.id;
+    newPar4.innerHTML = item.data().inProgress;
+    newPar4.htmlFor = item.id;
+    newPar5.innerHTML = "<br><br><strong>in progress: ";
+    newPar5.htmlFor = item.id;
   }
   const checkbox = document.createElement("button");
   if(item.data().inProgress == true || window.location.href.includes("adminLogin")){
       checkbox.innerHTML = "complete";
-    checkbox.onclick = async function(){
+      checkbox.onclick = async function(){
       await updateDoc(doc(db, "makerspace", item.id), {completed: true, inProgress: false, user: localStorage.getItem('name')});
       showItems();
     }
@@ -68,8 +66,8 @@ export const showItems = async function(){
 
   const newPar6 = document.createElement("label");
   if(item.data().user != ""){
-  newPar6.innerHTML = "<br><strong>claimer: </strong>"+item.data().user;
-  newPar6.htmlFor = item.id;
+    newPar6.innerHTML = "<br><strong>claimer: </strong>"+item.data().user;
+    newPar6.htmlFor = item.id;
   }
   else{
     newPar6.innerHTML = "<strong><br>unclaimed</strong>";
@@ -89,17 +87,16 @@ export const showItems = async function(){
   itemsToDo.appendChild(newPar4);
   itemsToDo.appendChild(newPar7);
   itemsToDo.appendChild(newPar6);
-  itemsToDo.appendChild(document.createElement("hr"));itemsToDo.appendChild(document.createElement("br"));
-  
-}
-);
+  itemsToDo.appendChild(document.createElement("hr"));
+  itemsToDo.appendChild(document.createElement("br"));
+  }
+  );
 };
 
 
-export const addItem = async function(item){
+export const addItem = async function(item){ //pushes a new service hour opportunity to firebase, called from the admin page form
   const dropdown = document.getElementById("dropdown").value;
   const docRef = await addDoc(collection(db, "makerspace"), {
-    // if(document.getElementById("newItem").value == ""){break: any}
     name: item,
     completed: false,
     user: "",
@@ -111,11 +108,10 @@ export const addItem = async function(item){
     timestamp: serverTimestamp()
     
 });
-// console.log("timesetamp: "+serverTimestamp());
   document.getElementById("input").value = "";
   showItems();
 }
-export function logout(){
+export function logout(){ //primitive log out function for admin users only at the moment, that deletes local storage "cookies" and kics user to the login page
   localStorage.removeItem('p');
   localStorage.removeItem('e');
   localStorage.removeItem('name');
