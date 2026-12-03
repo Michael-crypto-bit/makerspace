@@ -1,11 +1,7 @@
 // Import Firebase
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-app.js";
-// TODO: import libraries for Cloud Firestore Database
-// https://firebase.google.com/docs/firestore
 import {arrayRemove, serverTimestamp, deleteDoc, where, query, getFirestore, collection, addDoc, getDocs, doc, updateDoc } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-firestore.js";
 import {  getAuth, signInWithEmailAndPassword} from "https://www.gstatic.com/firebasejs/10.0.0/firebase-auth.js";
-
-// Your web app's Firebase configuration
 
 const firebaseConfig = {
   apiKey: "AIzaSyCinc3NEqDVIxyM4fJ7P8CRo4xMAc1IaXg",
@@ -22,7 +18,7 @@ const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 const auth = getAuth(app);
     
-    window.onload = async function(){
+    window.onload = async function(){ //handles authentication to check if the user has admin privileges or not and then redirects to the admin page, or login page accordingly, using firebase authentication
         localStorage.getItem
     const incompleteQuery = query(collection(db, "users"));
     const incompleteSnapshot = await getDocs(incompleteQuery);
@@ -48,7 +44,7 @@ const auth = getAuth(app);
                         }
                 }});
         })
-        .catch((error) => {
+        .catch((error) => { //sign in errors for admin
             console.error('Sign in error:', error.message);
         });
     }
