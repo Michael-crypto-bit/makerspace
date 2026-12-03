@@ -1,11 +1,7 @@
 // Import Firebase
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-app.js";
-// TODO: import libraries for Cloud Firestore Database
-// https://firebase.google.com/docs/firestore
 import {arrayRemove, serverTimestamp, deleteDoc, where, query, getFirestore, collection, addDoc, getDocs, doc, updateDoc } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-firestore.js";
 import {  getAuth, signInWithEmailAndPassword} from "https://www.gstatic.com/firebasejs/10.0.0/firebase-auth.js";
-
-// Your web app's Firebase configuration
 
 const firebaseConfig = {
   apiKey: "AIzaSyCinc3NEqDVIxyM4fJ7P8CRo4xMAc1IaXg",
@@ -22,19 +18,19 @@ const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 const auth = getAuth(app);
 
-export const adminSignIn = async function(){
+export const adminSignIn = async function(){//admin transition function that pulls the email and password for the login page, and then transitions to check.html where it will actually check if admin or not
     const adminEmail = document.getElementById('adminEmail').value;
     const password = document.getElementById('aPassword').value;
 localStorage.setItem('e',adminEmail);
-localStorage.setItem('p',password); //little sketchy :)
+localStorage.setItem('p',password);
 window.location.href = 'check.html';
 };
 
-export const studentSignIn = async function(){
+export const studentSignIn = async function(){//student sign in function, that is done on page, then forwarding to home page on a successful sign in, otherwise remains on login page
     const studentEmail = document.getElementById('studentEmail').value;
     const password = document.getElementById('sPassword').value;
 
-    signInWithEmailAndPassword(auth, studentEmail, password)
+    signInWithEmailAndPassword(auth, studentEmail, password)//firebase authentication
         .then((userCredential) => {
             const user = userCredential.user;
             console.log('Signed in as:', user.email);
@@ -47,7 +43,7 @@ export const studentSignIn = async function(){
         });
 };
 
-export const showStudentWindow = async function(){
+export const showStudentWindow = async function(){ //displays the student sign in popup on click
   const form = document.getElementById('studentLoginForm');
 
   const currentDisplay = window.getComputedStyle(form).display;
@@ -58,7 +54,7 @@ export const showStudentWindow = async function(){
   }
 };
 
-export const showAdminWindow = async function(){
+export const showAdminWindow = async function(){ //displays the admin sign in popup on click
   const form = document.getElementById('adminLoginForm');
 
   const currentDisplay = window.getComputedStyle(form).display;
