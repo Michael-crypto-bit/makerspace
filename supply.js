@@ -28,6 +28,7 @@ export const addItem = async function(){ //adds a new supply item (later request
     justification: justification,
     quantity: quantity,
     location: location,
+    requested: true,
   });
   console.log("document written with ID: ",docRef.id);
   const updateTimestamp = await updateDoc(docRef, {
@@ -42,7 +43,6 @@ export const addItem = async function(){ //adds a new supply item (later request
 var coll = document.getElementsByClassName("collapsible"); //collapsible list framework for the supply list on supply.html page
 var i;
 
-//defines the size of the supply list based on firebase
 for (i = 0; i < coll.length; i++) {
   coll[i].addEventListener("click", function() {
     this.classList.toggle("active");
@@ -75,7 +75,7 @@ export const showSupplies = async function(location){ //displays supplies in eac
     itemsToDo.innerHTML = "";
   }
 
- const incompleteQuery = query(collection(db, "supplyList"), where("location","==",location));
+ const incompleteQuery = query(collection(db, "supplyList"), where("location","==",location), where("requested","==",false));
  const incompleteSnapshot = await getDocs(incompleteQuery);
  console.warn("firebase successfully read"); 
 

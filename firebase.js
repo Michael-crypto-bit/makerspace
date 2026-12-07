@@ -118,3 +118,38 @@ export function logout(){ //primitive log out function for admin users only at t
   localStorage.setItem('admin',false);
   window.location.href = 'login.html';
 }
+
+export const showRequests = async function(){ //displays supply request on admin page
+    var itemsToDo;
+    itemsToDo = document.getElementById("requests");
+    itemsToDo.innerHTML = "";
+
+ const incompleteQuery = query(collection(db, "supplyList"), where("requested","==",true));
+ const incompleteSnapshot = await getDocs(incompleteQuery);
+ console.warn("firebase successfully read"); 
+ incompleteSnapshot.forEach((item) => {
+  const newPar4 = document.createElement("label");
+  const newPar5 = document.createElement("label");
+  if(item.data().name != undefined){
+    newPar4.innerHTML = item.data().name;
+    newPar4.htmlFor = item.id;
+    newPar5.innerHTML = "<br><br><strong>Item: ";
+    newPar5.htmlFor = item.id;
+  }
+
+  const checkbox = document.createElement("button");
+      checkbox.innerHTML = "complete";
+      checkbox.onclick = async function(){
+      await updateDoc(doc(db, "supplyList", item.id), {requested: false});
+      showRequests();
+    }
+
+  itemsToDo.appendChild(newPar5);
+  itemsToDo.appendChild(newPar4);
+  itemsToDo.appendChild(checkbox);
+  itemsToDo.appendChild(document.createElement("hr"));
+  itemsToDo.appendChild(document.createElement("br"));
+    document.getElementById("requests").value = itemsToDo;
+}
+);
+};
