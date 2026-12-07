@@ -24,6 +24,10 @@ const auth = getAuth(app);
     const incompleteSnapshot = await getDocs(incompleteQuery);
     const adminEmail = localStorage.getItem('e')
     const password = localStorage.getItem('p');
+    if(!adminEmail || !password){
+        localStorage.setItem('admin', false);
+        window.location.href = 'login.html';
+    }
     signInWithEmailAndPassword(auth, adminEmail, password)
         .then((userCredential) => {
             const user = userCredential.user;
@@ -42,7 +46,8 @@ const auth = getAuth(app);
                             localStorage.setItem('admin', false);
                             window.location.href = 'login.html';
                         }
-                }});
+                }
+            });
         })
         .catch((error) => { //sign in errors for admin
             console.error('Sign in error:', error.message);
