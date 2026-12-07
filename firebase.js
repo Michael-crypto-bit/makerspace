@@ -3,6 +3,8 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.0.0/firebas
 
 import { arrayRemove, serverTimestamp, deleteDoc, where, query, getFirestore, collection, addDoc, getDocs, doc, updateDoc } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-firestore.js";
 
+import { getAuth, signOut } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-auth.js";
+
 
 
 const firebaseConfig = {
@@ -111,12 +113,21 @@ export const addItem = async function(item){ //pushes a new service hour opportu
   document.getElementById("input").value = "";
   showItems();
 }
-export function logout(){ //primitive log out function for admin users only at the moment, that deletes local storage "cookies" and kics user to the login page
-  localStorage.removeItem('p');
-  localStorage.removeItem('e');
-  localStorage.removeItem('name');
-  localStorage.setItem('admin',false);
-  window.location.href = 'login.html';
+export function logout(){ // Sign out from Firebase AND clear localStorage items
+  const auth = getAuth();
+  signOut(auth)
+  .then(() => {
+    localStorage.removeItem("p"); // Clean up stored variables
+    localStorage.removeItem('p');
+    localStorage.removeItem('e');
+    localStorage.removeItem('name');
+    localStorage.setItem('admin',false);
+      console.log("Signed out successfully");
+    window.location.href = 'login.html';
+  })
+  .catch((error) => {
+    console.error("Sign out error:", error);
+  });
 }
 
 export const showRequests = async function(){ //displays supply request on admin page
@@ -144,12 +155,23 @@ export const showRequests = async function(){ //displays supply request on admin
       showRequests();
     }
 
+    const newPar2 = document.createElement("label");
+  const newPar3 = document.createElement("label");
+  if(item.data().justification != undefined){
+    newPar2.innerHTML = item.data().justification;
+    newPar2.htmlFor = item.id;
+    newPar3.innerHTML = "<br><br><strong>justification: ";
+    newPar3.htmlFor = item.id;
+  }
+
   itemsToDo.appendChild(newPar5);
   itemsToDo.appendChild(newPar4);
   itemsToDo.appendChild(checkbox);
+  itemsToDo.appendChild(newPar3);
+  itemsToDo.appendChild(newPar2);
   itemsToDo.appendChild(document.createElement("hr"));
-  itemsToDo.appendChild(document.createElement("br"));
-    document.getElementById("requests").value = itemsToDo;
+  
+  document.getElementById("requests").value = itemsToDo;
 }
 );
 };
