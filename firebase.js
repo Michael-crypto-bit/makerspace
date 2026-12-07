@@ -21,11 +21,14 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
-export const showItems = async function(){ // shows all service hour options on BOTH home and admin page, with the only difference that the home page requires you to claim before completing, where the admin page just completes
+export const showName = async function() {
   console.log(localStorage.getItem('name'))
-  if (window.location.href.includes("home")) {
+  if (window.location.href.includes("home")||window.location.href.includes("admin")||window.location.href.includes("supply")) {
     document.getElementById("loggedin").innerHTML = localStorage.getItem('name');
   }
+}
+
+export const showItems = async function(){ // shows all service hour options on BOTH home and admin page, with the only difference that the home page requires you to claim before completing, where the admin page just completes
  const itemsToDo = document.getElementById("output");
  itemsToDo.innerHTML = "";
 
