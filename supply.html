@@ -6,6 +6,10 @@
     <title>Supply Repository</title>
     <link rel="stylesheet" href="style.css">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quantico:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+
 </head>
 <!-- This is the styling for the buttons we use to navigate from page to page. they will be removed later, but we need them for testing -->
 <style>
@@ -84,17 +88,17 @@
     <div id="supplyRequest">
         <h4>Request Supplies</h4>
         <!-- more information that displays with the addition of an item -->
-        <input type="text" placeholder="Item Name" id="name"><br><br>
-        <input type="text" placeholder="Quantity" id="quantity"><br><br>
-       <select id="location">
+        <input type="text" class="supplyRequestBox" placeholder="Item Name" id="name"><br><br>
+        <input type="text" class="supplyRequestBox" placeholder="Quantity" id="quantity"><br><br>
+       <select id="location" class="supplyRequestBox">
                 <option value="" disabled selected hidden>Where do you need this?</option>
                 <option value="1">Under the Television</option>
                 <option value="2">Under the Windows</option>
                 <option value="4">Near the 3D Printers</option>
                 <option value="3">In the Laser Cutting Room</option>
-            </select>
+        </select>
         <br><br>
-        <input type="text" placeholder="Why do you need this?" id="justification"><br><br>
+        <input type="text" class="supplyRequestBox" placeholder="Why do you need this?" id="justification"><br><br>
         <button onclick="addItem()">Request</button>
     </div>
     </center>

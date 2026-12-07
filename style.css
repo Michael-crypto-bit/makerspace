@@ -7,12 +7,15 @@ header{
     border-radius: 25px;
     margin-bottom: 2%;
     font-size: clamp(1.5rem, 4vw + 1rem, 3rem);
+    font-family: 'Quantico', sans-serif;
+
 }
 
 /* general styling for each page with a white background and black text */
 body{
     background-color: white;
     color: black;
+    font-family: 'Quantico', sans-serif;
 }
 
 /* styling for the images and thier shadows for the login page */
@@ -34,7 +37,8 @@ img {
     padding: 0;
     margin: 0;
     cursor: pointer;
-    outline: none; 
+    outline: none;
+    font-family: 'Quantico', sans-serif;
 }
 
 /* shadow on hover styling for the icons on the login page */
@@ -56,6 +60,7 @@ img {
     width: 300px;
     background-color: #800000;
     box-shadow: 0 8px 16px 0 rgba(0,0,0,0.2);
+    font-family: 'Quantico', sans-serif;
 }
 
 /* styling for the text in the textboxes in the login forms */
@@ -72,7 +77,8 @@ input {
     padding: 0;
     margin: 0;
     cursor: pointer;
-    outline: none; 
+    outline: none;
+    font-family: 'Quantico', sans-serif;
 }
 
 /* styling for shadow on hover for the admin icon */
@@ -187,11 +193,12 @@ input {
   font-size: 15px;
   border-radius: 8px;
   margin-bottom: 2px;
+  font-family: 'Quantico', sans-serif;
 }
 
 /* styling for the change of color on hover for the supply locations */
 .active, .collapsible:hover {
-  background-color: #ccc;
+  background-color: #a93429;
 }
 
 /* styling for the content within each of the collapsable menus */
@@ -200,4 +207,29 @@ input {
   display: none;
   overflow: hidden;
   background-color: #f1f1f1;
+}
+
+.quantico-regular {
+  font-family: "Quantico", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.supplyRequestBox::placeholder {
+    font-family: "Quantico", sans-serif;
+    font-style: italic;
+    color: #555555;
+}
+
+#location:invalid {
+    font-family: "Quantico", sans-serif;
+    font-style: italic;
+    color: #555555;
+}
+
+  #location,
+  #location option {
+    font-family: "Quantico", sans-serif;
+    font-style: normal;
+    color: #555555;
 }
