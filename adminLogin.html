@@ -13,13 +13,15 @@
 </head>
 <!-- importing functions from the below script file -->
 <script type="module">
-    import {addItem, showItems, logout, showRequests} from './firebase.js';
+    import {addItem, showItems, logout, showRequests, showName} from './firebase.js';
     window.addItem = addItem
     window.showItems = showItems
     window.showRequests = showRequests
     window.logout = logout;
+    window.showName = showName;
     showItems()
     showRequests()
+    showName();
   </script>
 <!-- Linking the HTML page to our script files -->
 <script type="module" src="script.js"></script>

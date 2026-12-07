@@ -37,6 +37,13 @@
   window.showSupplies = showSupplies
 </script>
 
+<script type="module" src="firebase.js"></script>
+<script type="module">
+  import {showName} from './firebase.js';
+  window.showName = showName;
+  showName();
+</script>
+
 <!-- Displays the user in the top right corner of the screen -->
 <h1 class="loggedStatus">
     <img src="usericon3.webp" style="box-shadow: none;" width="50%">

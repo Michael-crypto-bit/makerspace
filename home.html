@@ -34,9 +34,11 @@
     <script type="module" src="firebase.js"></script>
     <script type="module" src="punch.js"></script>
 <script type="module">
-  import {showItems} from './firebase.js';
+  import {showItems, showName} from './firebase.js';
   window.showItems = showItems;
+  window.showName = showName;
   showItems();
+  showName();
 </script>
 <script type="module">
     import {punch, hours} from './punch.js';
