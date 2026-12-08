@@ -73,11 +73,11 @@ export async function punch(){ //punch in and out system, adding the time punche
     }
     if(total > 3600 ){
       document.getElementById("hoursHeader").innerText = "number of Hours";
-      total /= 3600;
+      total = Math.round((total/3600)*10)/10;
     }
     else if(total > 60 ){
       document.getElementById("hoursHeader").innerText = "number of MINUTES";
-      total = Math.round((total/60)*100)/100;
+      total = Math.round((total/60));
     }
     else{
       document.getElementById("hoursHeader").innerText = "number of SECONDS";
