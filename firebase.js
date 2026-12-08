@@ -160,7 +160,7 @@ export const showRequests = async function(){ //displays supply request on admin
 
     const newPar2 = document.createElement("label");
   const newPar3 = document.createElement("label");
-  if(item.data().justification != undefined){
+  if(item.data().justification != ""){
     newPar2.innerHTML = item.data().justification;
     newPar2.htmlFor = item.id;
     newPar3.innerHTML = "<br><br><strong>justification: ";
