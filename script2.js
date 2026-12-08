@@ -39,6 +39,9 @@ export const studentSignIn = async function(){//student sign in function, that i
             window.location.href = 'home.html';
         })
         .catch((error) => {
+            const err = confirm("sign in error please check username and password")
+            document.getElementById('studentEmail').value = "";
+            document.getElementById('sPassword').value = "";
             console.error('Sign in error:', error.message);
         });
 };
