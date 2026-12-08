@@ -33,6 +33,7 @@
     <script type="module" src="script.js"></script>
     <script type="module" src="firebase.js"></script>
     <script type="module" src="punch.js"></script>
+    <script type="module" src="calendar.js"></script>
 <script type="module">
   import {showItems, showName} from './firebase.js';
   window.showItems = showItems;
@@ -87,6 +88,49 @@
     
     <!-- unimplemented complete task log -->
     <h3>log tasks done</h3>
+    <section id="calendar">  
+        <div class="calendarTitle">
+            <h1>Calendar</h1>
+        </div>
+
+        <!-- Calendar Display -->
+        <div class="calendar">
+            <!-- Calendar Header -->
+            <div class="Cheader">
+               <div id="prev" class="arrow left">
+                    <div class="arrow-container">
+                        <i></i>
+                    </div>
+                </div>
+                <div id="month-year">December 6 - 12, 2026</div>
+                <div id="next" class="arrow right">
+                    <div class="arrow-container">
+                        <i></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="view-toggle" role="group" aria-label="Calendar view">
+                <button id="weekViwToggleBtn" type="button" class="view-toggle__btn is-active" data-view="week">Week</button>
+                <button id="monthViwToggleBtn" type="button" class="view-toggle__btn" data-view="month">Month</button>
+            </div>
+
+            <!-- Days of the Week -->
+            <div class="weekdays weekdays--hidden" aria-hidden="true">
+                <div class="dayName">Sun</div> <!-- Sunday -->
+                <div class="dayName">Mon</div> <!-- Monday -->
+                <div class="dayName">Tue</div> <!-- Tuesday -->
+                <div class="dayName">Wed</div> <!-- Wednesday -->
+                <div class="dayName">Thu</div> <!-- Thursday -->
+                <div class="dayName">Fri</div> <!-- Friday -->
+                <div class="dayName">Sat</div> <!-- Saturday -->
+            </div>
+
+            <!-- Calendar Days -->
+            <div class="days days--week" id="days"><div class="actualday actualday--week"><span class="day-weekday">Sun</span><span class="day-number">Dec 6</span><div class="day-events"></div></div><div class="actualday actualday--week"><span class="day-weekday">Mon</span><span class="day-number">Dec 7</span><div class="day-events"></div></div><div class="actualday today actualday--week"><span class="day-weekday">Tue</span><span class="day-number">Dec 8</span><div class="day-events"></div></div><div class="actualday actualday--week"><span class="day-weekday">Wed</span><span class="day-number">Dec 9</span><div class="day-events"></div></div><div class="actualday actualday--week"><span class="day-weekday">Thu</span><span class="day-number">Dec 10</span><div class="day-events"></div></div><div class="actualday actualday--week"><span class="day-weekday">Fri</span><span class="day-number">Dec 11</span><div class="day-events"></div></div><div class="actualday actualday--week"><span class="day-weekday">Sat</span><span class="day-number">Dec 12</span><div class="day-events"></div></div></div> <!-- Populated dynamically with days -->
+
+        </div>
+    </section>
     </center>
 </body>
 </html>
