@@ -1,3 +1,26 @@
+// Import Firebase
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-app.js";
+
+import { arrayRemove, serverTimestamp, deleteDoc, where, query, getFirestore, collection, addDoc, getDocs, doc, updateDoc } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-firestore.js";
+
+import { getAuth, signOut } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-auth.js";
+
+
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCinc3NEqDVIxyM4fJ7P8CRo4xMAc1IaXg",
+  authDomain: "makerspace-18269.firebaseapp.com",
+  projectId: "makerspace-18269",
+  storageBucket: "makerspace-18269.firebasestorage.app",
+  messagingSenderId: "343570133102",
+  appId: "1:343570133102:web:5311039f12a0af24e8367f",
+  measurementId: "G-ME346D5CEX"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
 // Calendar setup
 const monthYear = document.getElementById('month-year'); // Displays the current month and year.
 const daysContainer = document.getElementById('days'); // Container for the calendar days.
@@ -14,7 +37,7 @@ const months = [
 
 let currentDate = new Date(); // The date being displayed on the calendar.
 currentDate.setHours(0, 0, 0, 0);
-
+console.log("setup dates")
 let today = new Date(); // The current date.
 today.setHours(0, 0, 0, 0);
 
@@ -24,48 +47,50 @@ let nav = 0; // Navigation state for calendar (previous or next month)
 let events = [];
 
 // Add meetings to the `events` array
-export async function addMeetings() {
-    events = [];
-    const databaseItems = await getDocs(collection(db, "clubs"));
+// export async function addMeetings() {
+//     console.log("adding meetings");
+//     events = [];
+//     const databaseItems = await getDocs(collection(db, "clubs"));
 
-    for (const item of databaseItems.docs) {
-        // Get a reference to the subcollection "all-meetings"
-        const meetingsCollectionRef = collection(item.ref, "all-meetings");
-        const meetingDocs = await getDocs(meetingsCollectionRef);
-        // Loop through meetings and extract meeting data using a for loop
-        for (let i = 0; i < meetingDocs.docs.length; i++) {
-            const meeting = meetingDocs.docs[i];  // Access each meeting document
-            const meetingDate = meeting.data().date.toDate();
-            const month = meetingDate.getMonth() + 1; // Months are 0-indexed, so add 1
-            const day = meetingDate.getDate(); // Get the day of the month
-            const year = meetingDate.getFullYear(); // Get the full year
-            const formattedDate = `${month}/${day}/${year}`;
-            const timestamp = meeting.data().date
-            const date = timestamp.toDate();
-            const time = date.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
-            const type = meeting.data().type || (meeting.data().isAnEvent ? 'Event' : 'Meeting');
+//     for (const item of databaseItems.docs) {
+//         // Get a reference to the subcollection "all-meetings"
+//         const meetingsCollectionRef = collection(item.ref, "all-meetings");
+//         const meetingDocs = await getDocs(meetingsCollectionRef);
+//         // Loop through meetings and extract meeting data using a for loop
+//         for (let i = 0; i < meetingDocs.docs.length; i++) {
+//             const meeting = meetingDocs.docs[i];  // Access each meeting document
+//             const meetingDate = meeting.data().date.toDate();
+//             const month = meetingDate.getMonth() + 1; // Months are 0-indexed, so add 1
+//             const day = meetingDate.getDate(); // Get the day of the month
+//             const year = meetingDate.getFullYear(); // Get the full year
+//             const formattedDate = `${month}/${day}/${year}`;
+//             const timestamp = meeting.data().date
+//             const date = timestamp.toDate();
+//             const time = date.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+//             const type = meeting.data().type || (meeting.data().isAnEvent ? 'Event' : 'Meeting');
 
-            events.push({
-                dateObj: meetingDate,
-                date: formattedDate, // Save the date.
-                title: item.data().clubName.toString(), // Save the inputted title.
-                username: item.data().username,
-                location: meeting.data().location,
-                description: meeting.data().description,
-                time: time,
-                type: type,
-                privateMeeting: meeting.data().privateMeeting || false
-            });
-        }
-    }
+//             events.push({
+//                 dateObj: meetingDate,
+//                 date: formattedDate, // Save the date.
+//                 title: item.data().clubName.toString(), // Save the inputted title.
+//                 username: item.data().username,
+//                 location: meeting.data().location,
+//                 description: meeting.data().description,
+//                 time: time,
+//                 type: type,
+//                 privateMeeting: meeting.data().privateMeeting || false
+//             });
+//         }
+//     }
 
-    events.sort((a, b) => a.dateObj - b.dateObj);
+//     events.sort((a, b) => a.dateObj - b.dateObj);
 
-    initializeViewToggle();
+//     initializeViewToggle();
     renderCalendar(currentDate);
-}
+// }
 
-function initializeViewToggle() {
+export function initializeViewToggle() {
+    console.log("initializing the view toggle")
     const buttons = document.querySelectorAll('.view-toggle__btn');
 
     // set initial active state from current viewMode
@@ -110,6 +135,7 @@ function initializeViewToggle() {
             // DESKTOP: show Month button again
             if (monthBtn) monthBtn.style.display = '';
             setActive(); // keep classes in sync
+            renderCalendar(currentDate);
         }
     };
 
@@ -133,7 +159,8 @@ function initializeViewToggle() {
 
 // Renders the calendar for the given date.
 // `date`: The date for which the calendar should be rendered.
-function renderCalendar(date) {
+export function renderCalendar(date) {
+    console.log("render calendar")
     const viewIsMonth = viewMode === "month";
     const year = date.getFullYear();
     const month = date.getMonth();
@@ -148,7 +175,8 @@ function renderCalendar(date) {
     }
 }
 
-function renderMonthView({ year, month }) {
+export function renderMonthView({ year, month }) {
+    console.log("render month view")
     const firstDay = new Date(year, month, 1).getDay();
     const lastDay = new Date(year, month + 1, 0).getDate();
 
@@ -190,7 +218,8 @@ function renderMonthView({ year, month }) {
     weekdaysContainer.setAttribute('aria-hidden', 'false');
 }
 
-function renderWeekView(referenceDate) {
+export function renderWeekView(referenceDate) {
+    console.log("rendering week view")
     const weekStart = new Date(referenceDate);
     weekStart.setHours(0, 0, 0, 0);
     weekStart.setDate(referenceDate.getDate() - referenceDate.getDay());
@@ -221,7 +250,7 @@ function renderWeekView(referenceDate) {
     }
 }
 
-function createDayCell({ label, date, fade = false, highlightToday = false, enforceWidth = false, weekdayLabel = '' }) {
+export function createDayCell({ label, date, fade = false, highlightToday = false, enforceWidth = false, weekdayLabel = '' }) {
     const dayDiv = document.createElement('div');
     dayDiv.classList.add('actualday');
     if (fade) dayDiv.classList.add('fade');
@@ -244,102 +273,51 @@ function createDayCell({ label, date, fade = false, highlightToday = false, enfo
 
     dayDiv.appendChild(numberSpan);
     dayDiv.appendChild(eventsWrap);
-
-    // attachEventsToDay({ container: dayDiv, date });
+    attachEventsToDay({ container: dayDiv, date });
 
     return dayDiv;
 }
 
-// function attachEventsToDay({ container, date }) {
-//     const filteredEvents = events.filter((event) => {
-//         // Access control for leaders-only (privateMeeting)
-//         const isGod = localStorage.getItem("isGod") === "true";        // admin
-//         const isLeader = localStorage.getItem("isLeader") === "true";  // logged-in user is a leader (for some club)
-//         const currentUsername = localStorage.getItem("username") || localStorage.getItem("club") || null;
-//         const isClubLeaderForThisClub = isLeader && currentUsername === event.username;
+export async function attachEventsToDay({ container, date }) {
+    console.log("running attachEvents")
+        const incompleteQuery = query(collection(db, "makerspace"), where("completed", "==", false)); //only pulls non-completed items
+        const incompleteSnapshot = await getDocs(incompleteQuery);
+        console.log("incomplete:"+incompleteSnapshot)
+    incompleteSnapshot.forEach((event) => {
+        const eventDiv = document.createElement('div');
+        console.log("after initialization")
+        console.log("name: "+event.data().name)
+        // ensure we have a clean time string (fallback to dateObj if needed)
+        // const timeStr = event.time || (new Date(event.dateObj)).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
 
-//         // If the meeting is private, only show it to admins or the club's leader
-//         if (event.privateMeeting && (!isGod && !isClubLeaderForThisClub)) {
-//             return;
-//         }
-//         else {
-//             const eventDate = new Date(event.dateObj);
-//             eventDate.setHours(0, 0, 0, 0);
-//             return eventDate.getTime() === date.getTime();
-//         }
-//     });
+        
+            const label = `${event.data().name} ${"-"}`;
+            eventDiv.textContent = label;
+            eventDiv.setAttribute('title', label);
+        
 
-//     filteredEvents.forEach((event) => {
-//         const eventDiv = document.createElement('div');
+        
 
-//         // decide whether to show a detailed label (time | title | location)
-//         const isMobile = window.matchMedia('(max-width: 700px)').matches;
-//         const showDetailed = (viewMode === 'week') || isMobile;
+        eventDiv.classList.add('event');
+            console.log("hi05");
+        eventDiv.addEventListener('click', function () {
+            console.log("hi02"+document.getElementById("clubPopUp").value);
+            const infoModal = document.getElementById("eventInfoModal");
+            console.log("hi03"+document.getElementById("clubPopUp").value);
+            document.getElementById("clubPopUp").innerHTML = "Club: ";
+            // document.getElementById("locationPopUp").innerHTML = "Location: ";
 
-//         // ensure we have a clean time string (fallback to dateObj if needed)
-//         const timeStr = event.time || (new Date(event.dateObj)).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+            document.getElementById("clubPopUp").innerHTML += event.data().name;
+            // document.getElementById("locationPopUp").innerHTML += event.location;
+                console.log("hi04"+document.getElementById("clubPopUp").value);
+            infoModal.style.display = "flex";
+            console.log("jake shenanigans name:"+event.data().name);
+        });
 
-//         if (showDetailed || isMobile) {
-//             const compactLabel = `${timeStr} | ${event.title} ${event.type || 'Meeting'} | ${event.location || 'TBA'}`;
-//             eventDiv.setAttribute('title', compactLabel); // hover/tap fallback
-
-//             const timeLine = document.createElement('div');
-//             timeLine.className = 'event-line event-line--time';
-//             timeLine.textContent = timeStr;
-
-//             const titleLine = document.createElement('div');
-//             titleLine.className = 'event-line event-line--title';
-//             titleLine.textContent = `${event.title} ${event.type || 'Meeting'}`;
-
-//             const locationLine = document.createElement('div');
-//             locationLine.className = 'event-line event-line--location';
-//             locationLine.textContent = event.location || 'TBA';
-
-//             // Append lines in order (each will render on its own line)
-//             eventDiv.appendChild(timeLine);
-//             eventDiv.appendChild(titleLine);
-//             eventDiv.appendChild(locationLine);
-//         } 
-//         else {
-//             const label = `${event.title} ${event.type}`;
-//             eventDiv.textContent = label;
-//             eventDiv.setAttribute('title', label);
-//         }
-
-//         // style special event types
-//         if (event.type === 'Event') {
-//             eventDiv.classList.add('event-highlight-meeting'); // visual for public events
-//         }
-//         if (event.privateMeeting) {
-//             eventDiv.classList.add('leader-highlight-meeting'); // visual for leader-only meetings
-//         }
-
-//         eventDiv.classList.add('event');
-    
-//         eventDiv.addEventListener('click', function () {
-//             sessionStorage.setItem("club", event.username);
-
-//             const infoModal = document.getElementById("eventInfoModal");
-
-//             document.getElementById("clubPopUp").innerHTML = "Club: ";
-//             document.getElementById("datePopUp").innerHTML = "Date: ";
-//             document.getElementById("timePopUp").innerHTML = "Time: ";
-//             document.getElementById("locationPopUp").innerHTML = "Location: ";
-//             document.getElementById("descriptionPopUp").innerHTML = "Description: ";
-
-//             document.getElementById("clubPopUp").innerHTML += event.title;
-//             document.getElementById("datePopUp").innerHTML += event.date;
-//             document.getElementById("timePopUp").innerHTML += event.time;
-//             document.getElementById("locationPopUp").innerHTML += event.location;
-//             document.getElementById("descriptionPopUp").innerHTML += event.description;
-
-//             infoModal.style.display = "flex";
-//         });
-
-//         const eventsWrapper = container.querySelector('.day-events') || container;
-//         eventsWrapper.appendChild(eventDiv);
-//     });
-// }
+        const eventsWrapper = container.querySelector('.day-events') || container;
+        eventsWrapper.appendChild(eventDiv);
+    });
+}
 
 function formatWeekHeader(startDate, endDate) {
     const startMonthName = months[startDate.getMonth()];
