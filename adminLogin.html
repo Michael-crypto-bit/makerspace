@@ -57,6 +57,9 @@
 <!-- a dropdown menu that allows the admin to classify which general category the potential task will fall under -->
 <div id="taskSection">
     <h3>Add Task:</h3>
+    <h4>due date:</h4>
+<input type="date" id="start-date" name="start-date" value="2026-12-11" min="2026-01-01" max="2027-12-31">
+
     <select id="dropdown">
         <option value="" disabled selected hidden>Choose a Category...</option>
         <option value="Laser Cutter">Laser Cutter</option>
@@ -65,7 +68,7 @@
         <option value="McAvoy">McAvoy</option>
         <option value="Michael">Michael</option>
         <option value="Quinn">Quinn</option>
-        <!-- <option value="localStorage.getItem('name')">'localStorage.getItem('name')'</option> -->
+        <!-- <option value=${localStorage.getItem('name')}>'localStorage.getItem('name')'</option> -->
     </select>
     <!-- a box for the admin to specify the task -->
     <textarea class="task-box" id="input" placeholder="Enter the Task" rows="4" cols="30"></textarea> 
