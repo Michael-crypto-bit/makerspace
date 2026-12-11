@@ -352,3 +352,47 @@ input {
     background-color: #e1dcdc;
     border-radius: 5px;
 }
+
+.event:hover::before,
+.event:hover::after {
+  transform: scaleX(1);
+}
+
+.event:hover {
+  background-color: rgba(255, 255, 255, 0.95); /* gets brighter so you know itâ€™s clickable */
+  box-shadow: inset 2px 0 #444, inset -2px 0 #444;
+  animation: bounce 1.15s ease-in-out infinite; /* slow bounce so itâ€™s chill but noticeable */
+}
+
+/* just a lil bounce to make it look alive */
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+.event::before,
+.event::after {
+  content: "";
+  position: absolute;
+  height: 2px;
+  width: 100%;
+  background-color: #444; /* gotta make the border pop, ya know? */
+  transform: scaleX(0);
+  transition: transform 0.6s ease;
+}
+
+.event::before {
+  top: 0;
+  left: 0;
+  transform-origin: left;
+}
+
+.event::after {
+  bottom: 0;
+  left: 0;
+  transform-origin: right;
+}
