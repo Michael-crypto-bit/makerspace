@@ -169,12 +169,16 @@ export const showRequests = async function(){ //displays supply request on admin
     newPar3.htmlFor = item.id;
   }
 
-  itemsToDo.appendChild(newPar5);
-  itemsToDo.appendChild(newPar4);
-  itemsToDo.appendChild(checkbox);
-  itemsToDo.appendChild(newPar3);
-  itemsToDo.appendChild(newPar2);
-  itemsToDo.appendChild(document.createElement("hr"));
+  const cardDiv = document.createElement("div");
+  cardDiv.className = "card";
+
+  cardDiv.appendChild(newPar5);
+  cardDiv.appendChild(newPar4);
+  cardDiv.appendChild(checkbox);
+  cardDiv.appendChild(newPar3);
+  cardDiv.appendChild(newPar2);
+  cardDiv.appendChild(document.createElement("br"));
+  itemsToDo.appendChild(cardDiv);
   
   document.getElementById("requests").value = itemsToDo;
 }
