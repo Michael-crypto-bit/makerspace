@@ -84,16 +84,18 @@ export const showItems = async function(){ // shows all service hour options on 
     newPar7.htmlFor = item.id
   }
 
-  itemsToDo.appendChild(newPar2);
-  itemsToDo.appendChild(document.createElement("br"));
-  itemsToDo.appendChild(newPar);
-  itemsToDo.appendChild(checkbox);
-  itemsToDo.appendChild(newPar5);
-  itemsToDo.appendChild(newPar4);
-  itemsToDo.appendChild(newPar7);
-  itemsToDo.appendChild(newPar6);
-  itemsToDo.appendChild(document.createElement("hr"));
-  itemsToDo.appendChild(document.createElement("br"));
+  const cardDiv = document.createElement("div");
+  cardDiv.className = "card";
+
+  cardDiv.appendChild(newPar2);
+  cardDiv.appendChild(document.createElement("br"));
+  cardDiv.appendChild(newPar);
+  cardDiv.appendChild(checkbox);
+  cardDiv.appendChild(newPar5);
+  cardDiv.appendChild(newPar4);
+  cardDiv.appendChild(newPar7);
+  cardDiv.appendChild(newPar6);
+  itemsToDo.appendChild(cardDiv);
   }
   );
 };
