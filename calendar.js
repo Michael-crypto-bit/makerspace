@@ -280,7 +280,7 @@ export function createDayCell({ label, date, fade = false, highlightToday = fals
 
 export async function attachEventsToDay({ container, date }) {
     console.log("running attachEvents")
-        const incompleteQuery = query(collection(db, "makerspace"), where("completed", "==", false), where("timestamp", ">=", date), where("timestamp", "<", new Date(date.getTime() + 86400000))); //only pulls non-completed items
+        const incompleteQuery = query(collection(db, "makerspace"), where("completed", "==", false), where("dueDate", ">=", date), where("dueDate", "<", new Date(date.getTime() + 86400000))); //only pulls non-completed items
         const incompleteSnapshot = await getDocs(incompleteQuery);
         console.log("incomplete:"+incompleteSnapshot)
     incompleteSnapshot.forEach((event) => {
