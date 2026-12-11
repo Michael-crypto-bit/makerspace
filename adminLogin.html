@@ -68,21 +68,18 @@
         <!-- <option value="localStorage.getItem('name')">'localStorage.getItem('name')'</option> -->
     </select>
     <!-- a box for the admin to specify the task -->
-    <input type="text" id="input" placeholder="Enter the Task"><button onclick="addItem(document.getElementById('input').value)">Add Task</button>
+    <textarea class="task-box" id="input" placeholder="Enter the Task" rows="4" cols="30"></textarea> 
+    <button onclick="addItem(document.getElementById('input').value)">Add Task</button>
 </div>
 
 <!-- a section that displays the tasks which have been added to the student dashboard from any admins -->
+<h3>Active Tasks:</h3>
 <div id="activeTasks">
-    <h3>Currently Active Tasks:</h3>
-    <hr>
-    <div id="activeTaskDetails">
-        <p id="output"></p>
-    </div>
+  <div id="output"></div>
 </div>
+<h3>Pending Supply Requests:</h3>
 <div id="activeTasks">
-    <h3>Supply requests pending</h3>
-    <div id="activeTaskDetails">
-        <p id="requests"></p>
-    </div>
+  <div id="requests"></div>
+</div>
 </body>
 </html>

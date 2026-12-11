@@ -129,22 +129,18 @@ input {
     border-radius: 8px;
     width: 75%;
     background-color: #878787;
+    display: flex;
+    flex-direction: column; 
+    justify-content: center; 
+    align-items: center;     
+    gap: 5px; 
 }
 
-/* styling for the active task section */
-#activeTasks {
-    border: 3px solid #5E5E5E; 
-    color: black;
-    margin-top: 20px;
-    padding: 20px;
-    border-radius: 8px;
-    width: 75%;
-    background-color: #878787;
-}
+
 
 /* styling for the sub-details for the active tasks */
 #activeTaskDetails {
-    border: 3px solid #5E5E5E; 
+    border: none;
     color: black;
     margin-top: 20px;
     padding: 20px;
@@ -227,101 +223,40 @@ input {
     color: #555555;
 }
 
-  #location,
-  #location option {
+#location,
+#location option {
     font-family: "Quantico", sans-serif;
     font-style: normal;
     color: #555555;
 }
-.weekdays,
-.days {
-    display: flex;
-    font-weight: 500;
-    flex-wrap: wrap; /* Wraps to new lines if needed */
-    gap: 4px;
-    margin: 0.75vw;
+
+.task-box {
+    font-family: "Quantico", sans-serif;
+    width: 250px;
+    border: 1px solid #ccc;
+    padding: 10px 10px 10px 10px; 
 }
 
-.dayName {
-    width: 14.006%; /* Equal width for all cells */
-    text-align: center;
-    align-items: start;
-    border-radius: 5px;
-    padding-top: 1px;
+#activeTasks {
+    height: 150px;       
+    width: 75%;
+    overflow-y: auto;    
+    border: 3px solid #5E5E5E; 
+    border-radius: 8px;
+    padding: 20px;
+    background-color: #878787;
 }
 
-.days {
-    /* Space between calendar days */
-    gap: 4px;
-    height: 510px;
-    padding-bottom: 5px;
+.card {
+  border: 3px solid #5E5E5E; 
+  border-radius: 8px;
+  padding: 16px;
+  background-color: #fff;
 }
 
-.days--week {
-    gap: 12px;
-    flex-wrap: nowrap;
-    height: 600px;
+#output {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
-.actualday {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: stretch; /* let inner wrapper fill width */
-    padding-top: 1px;
-    height: 20%;
-    width: 14.006%; /* Equal width for all cells */
-    background-color: #ffffff;
-    transition: background-color 0.3s;
-    font-size: 17px;
-    border-radius: 5px;
-    /* Make the day cell the scroll container so .day-number can stick */
-    overflow-y: auto;
-    overflow-x: hidden;
-    /*  border */
-    border: 2px solid rgba(42, 0, 0, 0.151);  
-    box-sizing: border-box;  /* keep widths consistent */
-}
-
-.actualday--week {
-    flex: 1 1 calc(100% / 7 - 12px);
-    width: auto;
-    min-width: 0;
-    height: auto;
-}
-
-/* sticky day number at top of each cell */
-.day-number {
-  position: sticky;
-  top: 0;
-  background: transparent;
-  padding: 2px 0;
-  z-index: 2;
-  text-align: center;  /* centers inline content inside */
-}
-
-
-.day-weekday {
-    position: sticky;
-    top: 24px;
-    font-size: 12px;
-    color: #666;
-    background: #fff;
-    padding-bottom: 4px;
-    z-index: 1;
-}
-
-/* Ensure sticky header matches the cell's theme */
-.actualday .day-number { background: #fff; color: inherit; }
-.actualday.fade .day-number { background: #f7f6f6; color: #666262; }
-.actualday.today .day-number { background: rgb(141, 13, 24); color: #fff; }
-
-.days .today {
-    background-color: rgb(141, 13, 24);
-    color: white;
-}
-
-#calendar{
-    background-color: #e1dcdc;
-    border-radius: 5px;
-}
