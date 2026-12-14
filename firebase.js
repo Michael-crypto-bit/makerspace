@@ -103,12 +103,14 @@ export const showItems = async function(){ // shows all service hour options on 
 
 export const addItem = async function(item){ //pushes a new service hour opportunity to firebase, called from the admin page form
   const dropdown = document.getElementById("dropdown").value;
+  const dueDate = document.getElementById("calendar").value;
   const docRef = await addDoc(collection(db, "makerspace"), {
     name: item,
     completed: false,
     user: "",
     inProgress: false,
-    category: dropdown
+    category: dropdown,
+    dueDate: dueDate,
   });
   console.log("document written with ID: ",docRef.id);
   const updateTimestamp = await updateDoc(docRef, {
@@ -159,6 +161,12 @@ export const showRequests = async function(){ //displays supply request on admin
       await updateDoc(doc(db, "supplyList", item.id), {requested: false});
       showRequests();
     }
+    const deletebox = document.createElement("button");
+      deletebox.innerHTML = "delete";
+      deletebox.onclick = async function(){
+      await deleteDoc(doc(db, "supplyList", item.id));
+      showRequests();
+    }
 
     const newPar2 = document.createElement("label");
   const newPar3 = document.createElement("label");
@@ -175,6 +183,7 @@ export const showRequests = async function(){ //displays supply request on admin
   cardDiv.appendChild(newPar5);
   cardDiv.appendChild(newPar4);
   cardDiv.appendChild(checkbox);
+  cardDiv.appendChild(deletebox);
   cardDiv.appendChild(newPar3);
   cardDiv.appendChild(newPar2);
   cardDiv.appendChild(document.createElement("br"));
