@@ -1,7 +1,7 @@
 // Import Firebase
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-app.js";
 
-import { arrayRemove, serverTimestamp, deleteDoc, where, query, getFirestore, collection, addDoc, getDocs, doc, updateDoc, Timestamp } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-firestore.js";
+import { arrayRemove, serverTimestamp, deleteDoc, where, query, getFirestore, collection, addDoc, getDocs, doc, updateDoc } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-firestore.js";
 
 import { getAuth, signOut } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-auth.js";
 
@@ -37,11 +37,11 @@ export const showItems = async function(){ // shows all service hour options on 
  console.warn("firebase successfully read"); 
  incompleteSnapshot.forEach((item) => {
   const newPar = document.createElement("label");
-  newPar.innerHTML = item.data().name;
+  newPar.innerHTML = "<h3>"+item.data().name+"</h3>";
   newPar.htmlFor = item.id;
   const newPar2 = document.createElement("label");
   if(item.data().category != undefined){
-    newPar2.innerHTML = "<h3><strong>"+item.data().category+":";
+    newPar2.innerHTML = "<p>"+item.data().category+"</p>";
     newPar2.htmlFor = item.id;
   }
 
@@ -50,7 +50,7 @@ export const showItems = async function(){ // shows all service hour options on 
   if(item.data().inProgress != undefined){
     newPar4.innerHTML = item.data().inProgress;
     newPar4.htmlFor = item.id;
-    newPar5.innerHTML = "<br><br><strong>in progress: ";
+    newPar5.innerHTML = "<br><br>in progress: ";
     newPar5.htmlFor = item.id;
   }
   const checkbox = document.createElement("button");
@@ -71,30 +71,43 @@ export const showItems = async function(){ // shows all service hour options on 
 
   const newPar6 = document.createElement("label");
   if(item.data().user != ""){
-    newPar6.innerHTML = "<br><strong>claimer: </strong>"+item.data().user;
+    newPar6.innerHTML = "<br>claimer: "+item.data().user;
     newPar6.htmlFor = item.id;
   }
   else{
-    newPar6.innerHTML = "<strong><br>unclaimed</strong>";
+    newPar6.innerHTML = "<br>unclaimed";
     newPar6.htmlFor = item.id;
   }
   const newPar7 = document.createElement("label");
   if(item.data().notes !="" && item.data().notes != undefined){
-    newPar7.innerHTML = "<br><br><strong> comments by claimer:</strong> <br>"+item.data().notes+"<br>";
+    newPar7.innerHTML = "<br><br> comments by claimer: <br>"+item.data().notes+"<br>";
     newPar7.htmlFor = item.id
   }
 
   const cardDiv = document.createElement("div");
   cardDiv.className = "card";
 
-  cardDiv.appendChild(newPar2);
-  cardDiv.appendChild(document.createElement("br"));
-  cardDiv.appendChild(newPar);
-  cardDiv.appendChild(checkbox);
-  cardDiv.appendChild(newPar5);
-  cardDiv.appendChild(newPar4);
-  cardDiv.appendChild(newPar7);
-  cardDiv.appendChild(newPar6);
+  //Category + Task Name
+  const topSection = document.createElement("div");
+  topSection.className = "card-top";
+  topSection.appendChild(newPar);
+  topSection.appendChild(newPar2);
+
+  //In Progress + Claimer + Notes
+  const middleSection = document.createElement("div");
+  middleSection.className = "card-middle";
+  middleSection.appendChild(newPar5);
+  middleSection.appendChild(newPar4);
+  middleSection.appendChild(newPar6);
+  middleSection.appendChild(newPar7);
+  middleSection.appendChild(checkbox);
+
+
+  
+
+  cardDiv.appendChild(topSection);
+  cardDiv.appendChild(middleSection);
+
   itemsToDo.appendChild(cardDiv);
   }
   );

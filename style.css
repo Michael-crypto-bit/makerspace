@@ -252,12 +252,32 @@ input {
   border-radius: 8px;
   padding: 16px;
   background-color: #fff;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  box-sizing: border-box; /* Keeps padding & 3px border inside the width */
+  width: 100%;
+  overflow: hidden;
 }
 
-#output {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+.card-top {
+  flex: 1; 
+  min-width: 0; 
+  overflow-wrap: break-word; 
+  border-right: 1px solid #000000; 
+  padding-right: 16px;
+  justify-content: left;
+}
+
+.card-middle {
+  flex: 1; 
+  min-width: 0; 
+  overflow-wrap: break-word; 
+  padding: 10px 14px;
+  border-radius: 6px;
+  justify-content: right;
 }
 
 #requests {
@@ -356,54 +376,11 @@ input {
     color: white;
 }
 
-.event:hover::before,
-.event:hover::after {
-  transform: scaleX(1);
-}
-
-.event:hover {
-  background-color: rgba(255, 255, 255, 0.95); /* gets brighter so you know itâ€™s clickable */
-  box-shadow: inset 2px 0 #444, inset -2px 0 #444;
-  animation: bounce 1.15s ease-in-out infinite; /* slow bounce so itâ€™s chill but noticeable */
-}
-
-/* just a lil bounce to make it look alive */
-@keyframes bounce {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-3px);
-  }
-}
-
-.event::before,
-.event::after {
-  content: "";
-  position: absolute;
-  height: 2px;
-  width: 100%;
-  background-color: #444; /* gotta make the border pop, ya know? */
-  transform: scaleX(0);
-  transition: transform 0.6s ease;
-}
-
-.event::before {
-  top: 0;
-  left: 0;
-  transform-origin: left;
-}
-
-.event::after {
-  bottom: 0;
-  left: 0;
-  transform-origin: right;
-}
-
 #calendar{
     background-color: #e1dcdc;
     border-radius: 5px;
 }
+
 #punchIn{
   background-color: #800000;
   padding: 2vh;
@@ -411,3 +388,5 @@ input {
   color: #f1f1f1;
   font-size: 20px;
 }
+
+
