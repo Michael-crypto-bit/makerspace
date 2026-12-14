@@ -404,3 +404,10 @@ input {
     background-color: #e1dcdc;
     border-radius: 5px;
 }
+#punchIn{
+  background-color: #800000;
+  padding: 2vh;
+  border-radius: 700000000000000000000000000000000000px;
+  color: #f1f1f1;
+  font-size: 20px;
+}

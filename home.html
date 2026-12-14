@@ -76,9 +76,11 @@
     
     <!-- displays a check box that allows the user to "punch in" to start the counter for service time -->
     <h2>punch in system</h2>
-    <input id="punchIn" type="checkbox" onclick="punch()">
-    <label for="punchIn" id="status" onclick="punch()">not punched in</label>
-    <br>
+    <div id="punchIn" onclick="punch()">
+        <input id="punchIn" type="checkbox" onclick="punch()">
+        <label for="punchIn" id="status" onclick="punch()">not punched in</label>
+        <br>
+    </div>
     
     <!-- header for tasks section -->
     <h2>pending tasks / sign up</h2>
