@@ -1,7 +1,7 @@
 // Import Firebase
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-app.js";
 
-import { arrayRemove, serverTimestamp, deleteDoc, where, query, getFirestore, collection, addDoc, getDocs, doc, updateDoc } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-firestore.js";
+import { arrayRemove, serverTimestamp, deleteDoc, where, query, getFirestore, collection, addDoc, getDocs, doc, updateDoc, Timestamp } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-firestore.js";
 
 import { getAuth, signOut } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-auth.js";
 
@@ -104,13 +104,17 @@ export const showItems = async function(){ // shows all service hour options on 
 export const addItem = async function(item){ //pushes a new service hour opportunity to firebase, called from the admin page form
   const dropdown = document.getElementById("dropdown").value;
   const dueDate = document.getElementById("calendar").value;
+  const dateObject = new Date(`${dueDate}T00:00:00`);
+
+    // 2. Convert the JS Date into a Firebase Timestamp
+    const firebaseTimestamp = Timestamp.fromDate(dateObject);
   const docRef = await addDoc(collection(db, "makerspace"), {
     name: item,
     completed: false,
     user: "",
     inProgress: false,
     category: dropdown,
-    dueDate: dueDate,
+    dueDate: firebaseTimestamp,
   });
   console.log("document written with ID: ",docRef.id);
   const updateTimestamp = await updateDoc(docRef, {

@@ -282,13 +282,13 @@ export async function attachEventsToDay({ container, date }) {
     console.log("running attachEvents")
         const incompleteQuery = query(collection(db, "makerspace"), where("completed", "==", false), where("dueDate", ">=", date), where("dueDate", "<", new Date(date.getTime() + 86400000))); //only pulls non-completed items
         const incompleteSnapshot = await getDocs(incompleteQuery);
-        console.log("incomplete:"+incompleteSnapshot)
-    incompleteSnapshot.forEach((event) => {
-        const eventDiv = document.createElement('div');
-        console.log("after initialization")
-        console.log("name: "+event.data().name)
-        // ensure we have a clean time string (fallback to dateObj if needed)
-        // const timeStr = event.time || (new Date(event.dateObj)).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+        console.log("incomplete:"+incompleteSnapshot.size)
+        incompleteSnapshot.forEach((event) => {
+            console.log("after initialization")
+            const eventDiv = document.createElement('div');
+            console.log("name: "+event.data().name)
+            // ensure we have a clean time string (fallback to dateObj if needed)
+            // const timeStr = event.time || (new Date(event.dateObj)).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
 
         
             const label = `${event.data().name} ${"-"}`;
@@ -298,9 +298,9 @@ export async function attachEventsToDay({ container, date }) {
 
         
 
-        eventDiv.classList.add('event');
+            eventDiv.classList.add('event');
             console.log("hi05");
-        eventDiv.addEventListener('click', function () {
+            eventDiv.addEventListener('click', function () {
             console.log("hi02"+document.getElementById("clubPopUp").value);
             const infoModal = document.getElementById("eventInfoModal");
             console.log("hi03"+document.getElementById("clubPopUp").value);
