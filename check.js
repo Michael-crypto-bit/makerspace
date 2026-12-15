@@ -47,6 +47,10 @@ const auth = getAuth(app);
                             window.location.href = 'login.html';
                         }
                 }
+                else{
+                    localStorage.setItem('admin', false);
+                    window.location.href = 'login.html';
+                }
             });
         })
         .catch((error) => { //sign in errors for admin
