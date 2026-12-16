@@ -55,5 +55,6 @@ const auth = getAuth(app);
         })
         .catch((error) => { //sign in errors for admin
             console.error('Sign in error:', error.message);
+            window.location.href = 'login.html';
         });
     }
