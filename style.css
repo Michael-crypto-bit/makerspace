@@ -262,7 +262,7 @@ input {
   overflow: hidden;
 }
 
-.card-top {
+.card-top, .card-top2 {
   flex: 1; 
   min-width: 0; 
   overflow-wrap: break-word; 
@@ -271,7 +271,7 @@ input {
   justify-content: left;
 }
 
-.card-middle {
+.card-middle, .card-middle2 {
   flex: 1; 
   min-width: 0; 
   overflow-wrap: break-word; 
@@ -280,11 +280,7 @@ input {
   justify-content: right;
 }
 
-#requests {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
+
 
 
 
