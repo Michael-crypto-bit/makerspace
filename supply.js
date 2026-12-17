@@ -91,7 +91,7 @@ export const showSupplies = async function(location){ //displays supplies in eac
   }
 
   itemsToDo.appendChild(newPar5);
-  itemsToDo.appendChild(newPar4);
+  itemsToDo.appendChild(newPar4); //pushes to different locations 1 of 4 so need somewhat hard coding
   
   itemsToDo.appendChild(document.createElement("hr"));
   itemsToDo.appendChild(document.createElement("br"));

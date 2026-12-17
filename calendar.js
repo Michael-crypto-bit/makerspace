@@ -175,7 +175,7 @@ export function renderCalendar(date) {
     }
 }
 
-export function renderMonthView({ year, month }) {
+export function renderMonthView({ year, month }) { //renders the overall current month, not used yet
     console.log("render month view")
     const firstDay = new Date(year, month, 1).getDay();
     const lastDay = new Date(year, month + 1, 0).getDate();
@@ -218,7 +218,7 @@ export function renderMonthView({ year, month }) {
     weekdaysContainer.setAttribute('aria-hidden', 'false');
 }
 
-export function renderWeekView(referenceDate) {
+export function renderWeekView(referenceDate) { //renders the week view on the calendar, default and used
     console.log("rendering week view")
     const weekStart = new Date(referenceDate);
     weekStart.setHours(0, 0, 0, 0);
@@ -250,7 +250,7 @@ export function renderWeekView(referenceDate) {
     }
 }
 
-export function createDayCell({ label, date, fade = false, highlightToday = false, enforceWidth = false, weekdayLabel = '' }) {
+export function createDayCell({ label, date, fade = false, highlightToday = false, enforceWidth = false, weekdayLabel = '' }) {//creates each day card for the calendar for items to be put in
     const dayDiv = document.createElement('div');
     dayDiv.classList.add('actualday');
     if (fade) dayDiv.classList.add('fade');
@@ -278,7 +278,7 @@ export function createDayCell({ label, date, fade = false, highlightToday = fals
     return dayDiv;
 }
 
-export async function attachEventsToDay({ container, date }) {
+export async function attachEventsToDay({ container, date }) { //attaches service opportunity to the day object it was called on
     console.log("running attachEvents")
         const incompleteQuery = query(collection(db, "makerspace"), where("completed", "==", false), where("dueDate", ">=", date), where("dueDate", "<", new Date(date.getTime() + 86400000))); //only pulls non-completed items
         const incompleteSnapshot = await getDocs(incompleteQuery);
@@ -300,7 +300,7 @@ export async function attachEventsToDay({ container, date }) {
 
             eventDiv.classList.add('event');
             console.log("hi05");
-            eventDiv.addEventListener('click', function () {
+            eventDiv.addEventListener('click', function () { //doesnt do anything yet, but will have onclick function to get more info about a certain task
             console.log("hi02"+document.getElementById("clubPopUp").value);
             const infoModal = document.getElementById("eventInfoModal");
             console.log("hi03"+document.getElementById("clubPopUp").value);
@@ -319,7 +319,7 @@ export async function attachEventsToDay({ container, date }) {
     });
 }
 
-function formatWeekHeader(startDate, endDate) {
+function formatWeekHeader(startDate, endDate) { //formats into week view
     const startMonthName = months[startDate.getMonth()];
     const endMonthName = months[endDate.getMonth()];
     const startYear = startDate.getFullYear();

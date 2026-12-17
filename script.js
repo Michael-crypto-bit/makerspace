@@ -8,8 +8,7 @@ window.onload = function() { // checks if user is admin when loading the admin p
 }
 };
 
-// checks if the student login window is open or not, then does the according action
-export const showWindow = async function(){
+export const showWindow = async function(){ // the below 2 functions show the popups for login
   const form = document.getElementById('studentLoginForm');
 
   const currentDisplay = window.getComputedStyle(form).display;
@@ -20,7 +19,6 @@ export const showWindow = async function(){
   }
 };
 
-//checks if the admin login window is open, then does the according action
 export const showWindow2 = async function(){
   const form = document.getElementById('adminLoginForm');
 
