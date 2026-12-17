@@ -87,14 +87,27 @@ export const showItems = async function(){ // shows all service hour options on 
   const cardDiv = document.createElement("div");
   cardDiv.className = "card";
 
-  cardDiv.appendChild(newPar2);
-  cardDiv.appendChild(document.createElement("br"));
-  cardDiv.appendChild(newPar);
-  cardDiv.appendChild(checkbox);
-  cardDiv.appendChild(newPar5);
-  cardDiv.appendChild(newPar4);
-  cardDiv.appendChild(newPar7);
-  cardDiv.appendChild(newPar6);
+  //Category + Task Name
+  const topSection = document.createElement("div");
+  topSection.className = "card-top";
+  topSection.appendChild(newPar);
+  topSection.appendChild(newPar2);
+
+  //In Progress + Claimer + Notes
+  const middleSection = document.createElement("div");
+  middleSection.className = "card-middle";
+  middleSection.appendChild(newPar5);
+  middleSection.appendChild(newPar4);
+  middleSection.appendChild(newPar6);
+  middleSection.appendChild(newPar7);
+  middleSection.appendChild(checkbox);
+
+
+  
+
+  cardDiv.appendChild(topSection);
+  cardDiv.appendChild(middleSection);
+
   itemsToDo.appendChild(cardDiv);
   }
   );
