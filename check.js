@@ -40,16 +40,13 @@ const auth = getAuth(app);
                         localStorage.setItem('name', item.data().name);
                         if(item.data().admin == true){
                             localStorage.setItem('admin', true);
+                            console.log("would go to admin page");
                             window.location.href = 'adminLogin.html';
                         }
                         else{
                             localStorage.setItem('admin', false);
                             window.location.href = 'login.html';
                         }
-                }
-                else{
-                    localStorage.setItem('admin', false);
-                    window.location.href = 'login.html';
                 }
             });
         })
