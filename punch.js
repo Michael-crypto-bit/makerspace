@@ -23,6 +23,7 @@ const incompleteQuery = query(collection(db, "punch-in"));
 export async function punch(){ //punch in and out system, adding the time punched in to overall service hours on home.html
     var status = document.getElementById("status").innerText;
     if(status == "not punched in"){
+      
         document.getElementById("status").innerText = "punched in";
         var name = localStorage.getItem('name');
         punch2(name);
